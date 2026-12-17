@@ -25,6 +25,9 @@ python check_data.py            # проверки качества -> data/qual
 python query_agent.py "2020–2025-yillarda Toshkent viloyatida sanoat mahsulotlari hajmi qanday o‘zgargan?"
 python siat_search.py "kartoshka yetishtirish"   # какой индикатор найдёт поиск
 python eval/run_eval.py         # контрольные вопросы, каждая цифра сверяется с живым API SIAT
+
+pip install -r requirements-dev.txt
+pytest                          # автотесты: без базы, OpenAI и сети, меньше секунды
 ```
 
 Пример ответа:
@@ -57,6 +60,7 @@ Manba: SIAT (Milliy statistika qo‘mitasi), dataset kodi 1.02.01.0001 (SIAT id 
 | `siat_dictionary.py` | Синонимы индикаторов и регионов (uz латиница/кириллица, ru, en). Новые слова добавлять сюда |
 | `query_agent.py` | Вопрос -> поиск индикатора -> SQL -> таблица + текст + источник. В режиме LLM модель получает 25 лучших кандидатов из поиска (не весь каталог). Режим правил работает без ключа |
 | `telegram_bot.py` | Telegram-бот: вопрос -> ответ агента с таблицей. Токен и лимиты в `.env` (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALLOWED_USERS`, `TELEGRAM_LIMIT_PER_HOUR`) |
+| `tests/` | Автотесты pytest (177): проверка SQL (DELETE, `pg_read_file`, чужие таблицы, EXPLAIN-план), разбор периодов (`2025Q9`, `2026-D1`, `2016/2017`, месяцы), время/годы/регионы/индикаторы в вопросе, форматирование чисел, структура `eval/questions.json`. База заменена заглушкой |
 | `eval/run_eval.py` | Контрольные вопросы; каждая цифра сверяется с живым `siat.stat.uz/api/sdmx/<id>/table/` (районы с JSON v2). `--new` только вопросы про кварталы, месяцы, районы и учебные годы |
 
 ## API SIAT (открытый, без ключа)
